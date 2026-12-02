@@ -1,0 +1,707 @@
+.volume {
+  margin-top: var(--space-4);
+  overflow: hidden;
+  border: 2px dashed color-mix(in srgb, var(--line) 70%, var(--accent) 30%);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at 14px 14px,
+      color-mix(in srgb, var(--sakura) 30%, transparent) 0 4px,
+      transparent 5px
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--sakura) 10%, var(--surface)),
+      var(--surface) 58%
+    );
+}
+
+.volumeHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.volumeHead::before {
+  content: '✿';
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.volumeHead small {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 80%, var(--sakura) 20%);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.volumeChevron {
+  flex-shrink: 0;
+  color: var(--ink-soft);
+  transition: transform 160ms ease;
+}
+
+.volumeChevronOpen {
+  transform: rotate(180deg);
+}
+
+.chapterList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.volume .chapterList {
+  padding: 0 12px 14px;
+}
+
+.chapterList li {
+  min-width: 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 34px;
+}
+
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1.5px dashed transparent;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.chapter:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  background: color-mix(in srgb, var(--sakura) 18%, var(--surface));
+  transform: translateY(-1px);
+}
+
+.chapterIndex {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-width: 26px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-2) 78%, var(--sakura) 22%);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+}
+
+.chapterTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chapterActive {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+  background: color-mix(in srgb, var(--sakura) 30%, var(--surface));
+}
+
+.chapterActive .chapterIndex {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.chapterMark {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gold) 22%, var(--surface));
+  color: var(--accent-ink);
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.authorButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.authorButton:hover {
+  border-bottom-style: solid;
+  color: var(--accent);
+}
+
+/* ---------------------------------- 下载 ---------------------------------- */
+
+.downloads {
+  margin-top: var(--space-8);
+  padding: var(--space-5);
+  border: 2px dashed var(--line);
+  border-radius: 24px;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--gold) 10%, var(--surface)),
+      var(--surface) 60%
+    );
+}
+
+.downloadHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.downloadHead h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: var(--text-lg);
+  font-weight: 900;
+}
+
+.downloadHead h2 svg {
+  color: var(--accent);
+}
+
+.downloadGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.downloadCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.downloadCard:hover {
+  box-shadow: 5px 6px 0 var(--shadow-ink);
+  transform: translate(-1px, -2px) rotate(-0.5deg);
+}
+
+.downloadIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--sakura) 30%, var(--surface));
+  color: var(--accent-ink);
+}
+
+.downloadCard strong {
+  font-size: var(--text-sm);
+  font-weight: 900;
+}
+
+.downloadCard span {
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+}
+
+.downloadNote {
+  margin-top: var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+/* -------------------------------- 相关推荐 -------------------------------- */
+
+.related {
+  margin-top: var(--space-8);
+}
+
+.relatedHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.relatedHead h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: var(--text-xl);
+  font-weight: 900;
+}
+
+.relatedHead h2 svg {
+  color: var(--accent);
+}
+
+.eyebrow {
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+}
+
+.moreLink {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.moreLink:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------- 吐槽吧 --------------------------------- */
+
+.reviews {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: var(--border) solid var(--line);
+}
+
+.reviewList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.reviewRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--sakura) 12%);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.reviewRow:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  box-shadow: 3px 4px 0 var(--shadow-ink);
+  transform: translateY(-2px);
+}
+
+.reviewTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: 900;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.reviewMeta {
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+}
+
+.reviewStats {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  color: var(--accent-ink);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.reviewSkeleton {
+  padding: 14px 16px;
+  border: 1.5px dashed var(--line);
+  border-radius: 18px;
+}
+
+.reviewError {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.reviewError button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-ink);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reviewEmpty {
+  padding: var(--space-4) 0;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.downloadDialogNote {
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.downloadDialogTitle {
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.downloadEntries {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.downloadEntry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--gold) 12%);
+}
+
+.downloadEntry strong {
+  font-size: var(--text-sm);
+  font-weight: 900;
+}
+
+.downloadLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.downloadLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent-ink);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.downloadLink:hover {
+  background: color-mix(in srgb, var(--sakura) 22%, var(--surface));
+  transform: translateY(-1px);
+}
+
+.downloadEntrySkeleton {
+  padding: 12px 14px;
+  border: 1.5px dashed var(--line);
+  border-radius: 16px;
+}
+
+/* -------------------------------- 弹窗内容 -------------------------------- */
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.threadList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.threadRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 90%, var(--sakura) 10%);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.threadRow:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: color-mix(in srgb, var(--sakura) 18%, var(--surface));
+}
+
+.threadTitle {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.threadMeta {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.threadStats {
+  color: var(--accent-ink);
+  font-size: 10px;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.threadHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.backButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.backButton:hover {
+  background: color-mix(in srgb, var(--sakura) 18%, var(--surface));
+}
+
+.threadBook {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.threadHeading {
+  font-size: var(--text-lg);
+  font-weight: 900;
+  line-height: 1.45;
+}
+
+.postList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.post {
+  padding: 16px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+}
+
+.postUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.postAvatar {
+  flex-shrink: 0;
+  border: 2px solid var(--line);
+  background: var(--surface-2);
+}
+
+.postUserInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.postUserInfo strong {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.postUserInfo span {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.postFloor {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sakura) 24%, var(--surface));
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.postContent {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.postTime {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  text-align: right;
+}
+
+.postSkeleton {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border: 1.5px dashed var(--line);
+  border-radius: 20px;
+}
+
+.postSkeletonBody {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .chapterList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .downloadGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reviewList {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .chapterList {
+    grid-template-columns: 1fr;
+  }
+
+  .downloads {
+    padding: var(--space-4);
+  }
+
+  .downloadHead,
+  .relatedHead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .post {
+    padding: 13px 14px;
+  }
+
+  .threadRow {
+    padding: 10px 12px;
+  }
+}

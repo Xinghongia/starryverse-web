@@ -1,0 +1,9 @@
+.section {
+  margin-top: var(--space-12);
+}
+
+@media (max-width: 640px) {
+  .section {
+    margin-top: var(--space-10);
+  }
+}

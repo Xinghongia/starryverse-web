@@ -1,0 +1,109 @@
+.lyrics {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: var(--lyrics-max-height, min(34vh, 300px));
+  overflow-y: auto;
+  padding: 14px 8px;
+  scrollbar-width: thin;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+}
+
+.line {
+  width: 100%;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    transform 160ms ease,
+    opacity 160ms ease;
+}
+
+.line:hover {
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.line[data-past='true'] {
+  opacity: 0.42;
+}
+
+.line[data-active='true'] {
+  color: var(--accent-ink);
+  font-size: 1rem;
+  font-weight: 800;
+  opacity: 1;
+  transform: scale(1.01);
+}
+
+.empty {
+  margin: 0;
+  padding: 26px 16px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 12px;
+}
+
+.skeleton span {
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    color-mix(in srgb, var(--sakura) 38%, var(--surface-2)) 50%,
+    var(--surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .lyrics {
+    max-height: 220px;
+    padding: 10px 4px;
+  }
+
+  .line {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    padding: 4px 8px;
+  }
+
+  .line[data-active='true'] {
+    font-size: 0.9rem;
+  }
+}

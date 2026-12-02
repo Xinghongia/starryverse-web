@@ -1,0 +1,130 @@
+name: Docker
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # GHCR 镜像名必须全小写：github.repository 带大写 Xinghongia，要转小写
+      - name: Resolve image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          # PR 不推镜像，只验证能否构建
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # 冒烟测试用本地镜像：master 把刚推上去的镜像拉回来，保证测的就是发布物
+      - name: Prepare local image
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            docker build --tag starryverse-web:ci .
+          else
+            docker pull "$IMAGE:${{ github.sha }}"
+            docker tag "$IMAGE:${{ github.sha }}" starryverse-web:ci
+          fi
+
+      - name: Run container
+        run: |
+          docker run --detach --name starryverse-web \
+            --publish 3000:3000 \
+            --env ADMIN_USERNAME=ciadmin \
+            --env ADMIN_PASSWORD=ciadmin12345 \
+            --env APP_SECRET=0123456789abcdef0123456789abcdef \
+            starryverse-web:ci
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error http://127.0.0.1:3000/healthz >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent --show-error http://127.0.0.1:3000/healthz
+          curl --fail --silent --show-error http://127.0.0.1:3000/api/health | grep -q '"ok":true'
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/api/auth/me)" = "401"
+
+          login="$(curl --fail --silent --show-error \
+            --cookie-jar /tmp/ar-ci-cookies.txt \
+            --header 'content-type: application/json' \
+            --header 'Origin: http://127.0.0.1:3000' \
+            --data '{"username":"ciadmin","password":"ciadmin12345"}' \
+            http://127.0.0.1:3000/api/auth/login)"
+          printf '%s' "$login" | grep -q '"role":"admin"'
+          csrf="$(printf '%s' "$login" | grep -o '"csrfToken":"[^"]*"' | cut -d'"' -f4)"
+          test -n "$csrf"
+
+          invites="$(curl --fail --silent --show-error \
+            --cookie /tmp/ar-ci-cookies.txt \
+            --header 'content-type: application/json' \
+            --header 'Origin: http://127.0.0.1:3000' \
+            --header "x-csrf-token: $csrf" \
+            --data '{"count":1,"expiresInDays":7}' \
+            http://127.0.0.1:3000/api/admin/invites)"
+          code="$(printf '%s' "$invites" | grep -o '"code":"[^"]*"' | head -n 1 | cut -d'"' -f4)"
+          test -n "$code"
+
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --header 'content-type: application/json' \
+            --header 'Origin: http://127.0.0.1:3000' \
+            --data "{\"username\":\"ciuser\",\"password\":\"ciuser12345\",\"inviteCode\":\"$code\"}" \
+            http://127.0.0.1:3000/api/auth/register)" = "201"
+          curl --fail --silent --show-error \
+            --cookie /tmp/ar-ci-cookies.txt \
+            http://127.0.0.1:3000/api/admin/users | grep -q 'ciuser'
+          curl --fail --silent --show-error http://127.0.0.1:3000/admin | grep -q '漫天星'
+
+          curl --fail --silent --show-error http://127.0.0.1:3000/fanqie/health | grep -q '"ok":true'
+          curl --fail --silent --show-error http://127.0.0.1:3000/ | grep -q '漫天星'
+          curl --fail --silent --show-error http://127.0.0.1:3000/watch/1 | grep -q '漫天星'
+          asset="$(curl --fail --silent http://127.0.0.1:3000/ | grep -o '/assets/[^"]*\.js' | head -n 1)"
+          test -n "$asset"
+          curl --fail --silent --show-error "http://127.0.0.1:3000$asset" >/dev/null
+          curl --fail --silent --show-error --head -H 'Accept-Encoding: gzip' "http://127.0.0.1:3000$asset" | grep -qi 'content-encoding: gzip'
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' 'http://127.0.0.1:3000/stream?url=not-a-url')" = "400"
+
+      - name: Container logs
+        if: always()
+        run: docker logs starryverse-web || true
+
+      - name: Cleanup
+        if: always()
+        run: docker rm --force starryverse-web || true

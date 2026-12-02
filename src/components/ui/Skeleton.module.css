@@ -1,0 +1,23 @@
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-frame);
+  background: var(--surface-2);
+}
+
+.skeleton::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -30%;
+  width: 30%;
+  background: var(--line-soft);
+  content: '';
+  animation: sweep 1.5s var(--ease-out) infinite;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(430%);
+  }
+}

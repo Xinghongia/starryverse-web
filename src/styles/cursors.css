@@ -1,0 +1,57 @@
+/*
+ * 可爱光标只在有鼠标的设备上生效；触屏保持系统行为。
+ * 图片在 public/cursors/，由 scripts/generate-cursors.mjs 生成。
+ */
+@media (pointer: fine) {
+  :root[data-cursor='sakura'] {
+    --cursor-default: url('/cursors/sakura-arrow.png') 5 3, auto;
+    --cursor-pointer: url('/cursors/sakura-pointer.png') 7 8, pointer;
+  }
+
+  :root[data-cursor='star'] {
+    --cursor-default: url('/cursors/star-arrow.png') 5 3, auto;
+    --cursor-pointer: url('/cursors/star-pointer.png') 7 8, pointer;
+  }
+
+  :root[data-cursor='tv'] {
+    --cursor-default: url('/cursors/tv-arrow.png') 5 3, auto;
+    --cursor-pointer: url('/cursors/tv-pointer.png') 7 8, pointer;
+  }
+
+  :root[data-cursor] body {
+    cursor: var(--cursor-default);
+  }
+
+  :root[data-cursor]
+    :is(
+      a,
+      button,
+      [role='button'],
+      summary,
+      select,
+      input[type='checkbox'],
+      input[type='radio'],
+      input[type='range'],
+      label[for],
+      label:has(input[type='checkbox'], input[type='radio'])
+    ) {
+    cursor: var(--cursor-pointer);
+  }
+
+  :root[data-cursor]
+    :is(
+      input:not([type]),
+      input[type='text'],
+      input[type='search'],
+      input[type='email'],
+      input[type='password'],
+      input[type='number'],
+      textarea
+    ) {
+    cursor: text;
+  }
+
+  :root[data-cursor] :is(button:disabled, [aria-disabled='true']) {
+    cursor: not-allowed;
+  }
+}

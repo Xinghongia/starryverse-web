@@ -1,0 +1,212 @@
+.wrap {
+  position: relative;
+  margin-bottom: var(--space-4);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.eyebrow {
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+}
+
+.hint svg {
+  color: var(--gold);
+}
+
+.track {
+  display: flex;
+  gap: 10px;
+  padding: 6px 4px 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.ticket {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px 9px 20px;
+  border: var(--border) solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+/* 票根左侧的虚线 + 缺口 */
+.ticket::before {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 8px;
+  border-left: 1.5px dashed color-mix(in srgb, var(--line) 55%, transparent);
+  content: '';
+}
+
+.ticket::after {
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  border: var(--border) solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  content: '';
+  transform: translateY(-50%);
+}
+
+.ticket:hover {
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+  transform: translateY(-2px) rotate(var(--tilt, 0deg));
+}
+
+.ticket:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.active {
+  background: color-mix(in srgb, var(--sakura) 24%, var(--surface));
+  box-shadow: 5px 5px 0 var(--shadow-ink);
+  transform: translate(-2px, -3px) rotate(var(--tilt, 0deg));
+}
+
+.active::after {
+  background: var(--surface);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.active .icon {
+  background: var(--surface);
+  color: var(--accent-ink);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-sm);
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.count {
+  padding: 1px 5px;
+  border: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.active .count {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent-ink);
+}
+
+.sublabel {
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+.active .sublabel {
+  color: var(--accent-ink);
+}
+
+.star {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  color: var(--gold);
+  filter: drop-shadow(1px 1px 0 var(--shadow-ink));
+  transform: rotate(12deg);
+}
+
+.md .ticket {
+  padding: 7px 13px 7px 17px;
+}
+
+.md .icon {
+  width: 26px;
+  height: 26px;
+}
+
+.md .label {
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 640px) {
+  .head {
+    display: none;
+  }
+
+  .track {
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .ticket {
+    padding: 8px 12px 8px 16px;
+  }
+
+  .sublabel {
+    display: none;
+  }
+
+  .icon {
+    width: 26px;
+    height: 26px;
+  }
+}

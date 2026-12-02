@@ -1,0 +1,51 @@
+.loadingPage,
+.errorPage {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+
+.loadingPage {
+  background: #0a0807;
+  color: rgba(255, 247, 236, 0.62);
+  font-size: var(--text-sm);
+}
+
+.loadingBack,
+.errorBack {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 247, 236, 0.22);
+  border-radius: 999px;
+  color: #fff7ec;
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.loadingStage {
+  width: min(320px, 70vw);
+  aspect-ratio: 9 / 16;
+  max-height: 62vh;
+  border-radius: 20px;
+}
+
+.errorPage {
+  background: var(--bg);
+  color: var(--ink);
+  overflow: auto;
+}
+
+.errorBack {
+  border-color: var(--line);
+  color: var(--ink);
+}

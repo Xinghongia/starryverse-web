@@ -1,0 +1,66 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kicker {
+  color: var(--accent-ink);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.head h2 {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.count {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+}
+
+.onlyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-3);
+}
+
+.skeletonCover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-frame);
+}
+
+@media (max-width: 1023px) {
+  .skeletonGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .skeletonGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

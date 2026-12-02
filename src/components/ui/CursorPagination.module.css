@@ -1,0 +1,173 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  margin-top: var(--space-5);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+
+.summaryBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.summary {
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 900;
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.step,
+.current {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+}
+
+.step {
+  color: var(--ink-soft);
+}
+
+.step:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.current {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+  transform: translate(-1px, -1px);
+}
+
+.step:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.size,
+.jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+}
+
+.size select,
+.jump input {
+  height: 28px;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+}
+
+.size select {
+  padding: 0 4px;
+}
+
+.jump input {
+  width: 52px;
+  text-align: center;
+}
+
+.go {
+  height: 28px;
+  padding: 0 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.go:hover:not(:disabled) {
+  background: var(--sakura);
+}
+
+.go:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .summaryBlock {
+    width: 100%;
+  }
+
+  .pages {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .controls {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .pagination {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .note {
+    font-size: 9px;
+    line-height: 1.4;
+  }
+
+  .pages {
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .controls {
+    gap: 8px;
+    justify-content: center;
+  }
+}

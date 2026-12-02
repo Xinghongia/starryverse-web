@@ -1,0 +1,133 @@
+.panel {
+  margin-top: var(--space-4);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 14px var(--space-5);
+  border-bottom: 2px dashed var(--line);
+}
+
+.eyebrow {
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.title {
+  margin-top: 2px;
+  font-size: var(--text-lg);
+  font-weight: 900;
+}
+
+.headActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toggle {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-display);
+  font-size: 9px;
+}
+
+.body {
+  padding: 4px var(--space-5) 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: 10px 0;
+}
+
+.row + .row {
+  border-top: 1px dashed var(--line-soft);
+}
+
+.label {
+  padding-top: 5px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.more {
+  padding: 4px 6px;
+  color: var(--accent-ink);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+}
+
+.more:hover {
+  color: var(--ink);
+}
+
+.note {
+  padding: 10px 0;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 899px) {
+  .head {
+    padding: 12px var(--space-4);
+  }
+
+  .toggle {
+    display: inline-flex;
+  }
+
+  .body {
+    display: none;
+    padding: 2px var(--space-4) 10px;
+  }
+
+  .body[data-open='true'] {
+    display: block;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .label {
+    padding-top: 0;
+  }
+}

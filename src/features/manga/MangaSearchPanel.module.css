@@ -1,0 +1,77 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kicker {
+  color: var(--accent-ink);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.head h2 {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.orders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.order {
+  padding: 5px 11px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+}
+
+.orderActive {
+  background: var(--sakura);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-3);
+}
+
+.skeletonCover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-frame);
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+}
+
+@media (max-width: 1023px) {
+  .skeletonGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .skeletonGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

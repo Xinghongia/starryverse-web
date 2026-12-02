@@ -1,0 +1,46 @@
+.codeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.codeButton {
+  height: 46px;
+  margin-bottom: 0;
+}
+
+.ruleHint {
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  line-height: 1.4;
+}
+
+.agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.agree input {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .codeRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .codeButton {
+    width: 100%;
+  }
+}

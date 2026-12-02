@@ -1,0 +1,60 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(2px 2px 0 var(--shadow-ink));
+  transform: rotate(-3deg);
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+.mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.logo:hover .mark {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+@media (max-width: 480px) {
+  .mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .subtitle {
+    display: none;
+  }
+}

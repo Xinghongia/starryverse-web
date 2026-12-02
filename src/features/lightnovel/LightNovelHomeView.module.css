@@ -1,0 +1,15 @@
+/* 轻小说首页区块标题：移动端也保持“标题在左、更多在右”，并让更多靠下。 */
+.sectionHead.sectionHead {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.sectionHead.sectionHead > div {
+  min-width: 0;
+}
+
+.moreLink {
+  margin-left: auto;
+  white-space: nowrap;
+}

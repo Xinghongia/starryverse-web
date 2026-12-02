@@ -1,0 +1,197 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.filterPanel {
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+}
+
+.filterHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 14px var(--space-5);
+  border-bottom: 2px dashed var(--line);
+}
+
+.eyebrow {
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.filterTitle {
+  margin-top: 2px;
+  font-size: var(--text-lg);
+  font-weight: 900;
+}
+
+.filterHeadActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.filterToggle {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.filterBadge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-display);
+  font-size: 9px;
+}
+
+.genderRow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: 10px var(--space-5);
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.filterBody {
+  padding: 4px var(--space-5) 12px;
+}
+
+.filterRow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: 10px 0;
+}
+
+.filterRow + .filterRow {
+  border-top: 1px dashed var(--line-soft);
+}
+
+.filterLabel {
+  padding-top: 5px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.filterOptions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.filterNote {
+  margin-left: 2px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.more {
+  padding: 4px 6px;
+  color: var(--accent-ink);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+}
+
+.more:hover {
+  color: var(--ink);
+}
+
+.resultsHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.kicker {
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+}
+
+.resultsHead h2 {
+  margin-top: 4px;
+  font-size: var(--text-xl);
+  font-weight: 900;
+}
+
+.note {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.loaded {
+  flex-shrink: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+@media (max-width: 899px) {
+  .filterHead {
+    padding: 12px var(--space-4);
+  }
+
+  .filterToggle {
+    display: inline-flex;
+  }
+
+  .filterBody {
+    display: none;
+    padding: 2px var(--space-4) 10px;
+  }
+
+  .filterBody[data-open='true'] {
+    display: block;
+  }
+
+  .genderRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 10px var(--space-4);
+  }
+
+  .filterRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .filterLabel {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .resultsHead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

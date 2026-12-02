@@ -1,0 +1,29 @@
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transform: rotate(var(--rotate, -3deg));
+}
+
+.accent {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.sakura {
+  background: var(--sakura);
+  color: var(--ink);
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--bg);
+}

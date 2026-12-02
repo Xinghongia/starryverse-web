@@ -1,0 +1,53 @@
+.pattern-halftone {
+  background-image: radial-gradient(var(--halftone) 1.1px, transparent 1.2px);
+  background-size: 10px 10px;
+}
+
+.pattern-lines {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 9px,
+    var(--line-soft) 9px 10px
+  );
+}
+
+.pattern-grid {
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.frame {
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+}
+
+.corner-ticks {
+  position: relative;
+}
+
+.corner-ticks::before,
+.corner-ticks::after {
+  position: absolute;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  border-style: solid;
+  border-color: var(--accent);
+  pointer-events: none;
+  content: '';
+}
+
+.corner-ticks::before {
+  top: -2px;
+  left: -2px;
+  border-width: 3px 0 0 3px;
+}
+
+.corner-ticks::after {
+  right: -2px;
+  bottom: -2px;
+  border-width: 0 3px 3px 0;
+}

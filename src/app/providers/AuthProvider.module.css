@@ -1,0 +1,12 @@
+.boot {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--space-3);
+  min-height: 100vh;
+  padding: var(--space-8);
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  text-align: center;
+}

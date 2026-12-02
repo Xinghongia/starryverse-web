@@ -1,0 +1,62 @@
+services:
+  web:
+    build: .
+    image: starryverse-web:local
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      MYUKO_UPSTREAM: https://qbfbf.zshtys888.com
+      # 图床地址；也可以在后台「设置 → 图床」修改并持久化到 /data 数据库。
+      # 这里只是没有保存过后台设置时的默认值；不填时背景图和头像上传不可用。
+      IMGBED_BASE: ${IMGBED_BASE:-}
+      IMGBED_BG_DIR: ${IMGBED_BG_DIR:-背景图}
+      IMGBED_LANDSCAPE_DIR: ${IMGBED_LANDSCAPE_DIR:-横屏}
+      IMGBED_PORTRAIT_DIR: ${IMGBED_PORTRAIT_DIR:-竖屏}
+      IMGBED_TOKEN: ${IMGBED_TOKEN:-}
+      # 头像上传 Token（upload 权限，最好含 delete）；不填时禁用头像上传。
+      IMGBED_UPLOAD_TOKEN: ${IMGBED_UPLOAD_TOKEN:-}
+      IMGBED_AVATAR_DIR: ${IMGBED_AVATAR_DIR:-头像}
+      # 番茄小说：设备池和听书缓存必须挂持久卷，否则每次重启都会重新注册设备。
+      FANQIE_ENABLED: ${FANQIE_ENABLED:-1}
+      FANQIE_DATA_DIR: /data/fanqie
+      FANQIE_DEVICE_COUNT: ${FANQIE_DEVICE_COUNT:-1}
+      FANQIE_AUDIO_CACHE_MB: ${FANQIE_AUDIO_CACHE_MB:-512}
+      # 漫画（JM）：18+ 内容，用户必须在个人中心开启；JM_ENABLED=0 可整站关闭。
+      JM_ENABLED: ${JM_ENABLED:-1}
+      JM_API_BASE: ${JM_API_BASE:-}
+      JM_UA: ${JM_UA:-okhttp/4.9.3}
+      JM_TIMEOUT: ${JM_TIMEOUT:-10000}
+      JM_TOTAL_TIMEOUT: ${JM_TOTAL_TIMEOUT:-30000}
+      JM_IMAGE_CONCURRENCY: ${JM_IMAGE_CONCURRENCY:-12}
+      JM_IMAGE_CONCURRENCY_PER_IP: ${JM_IMAGE_CONCURRENCY_PER_IP:-6}
+      JM_COVER_CACHE_BYTES: ${JM_COVER_CACHE_BYTES:-67108864}
+      # JM 官网注册/找回代理；设 0 可关闭，换域名时覆盖 JM_WEB_BASE。
+      JM_WEB_ENABLED: ${JM_WEB_ENABLED:-1}
+      JM_WEB_BASE: ${JM_WEB_BASE:-}
+      JM_WEB_UA: ${JM_WEB_UA:-}
+      JM_WEB_TIMEOUT: ${JM_WEB_TIMEOUT:-20000}
+      # 轻小说（文库8）：服务账号优先在后台「设置 → 文库8」登录；这里只做首次引导。
+      WENKU8_ENABLED: ${WENKU8_ENABLED:-1}
+      WENKU8_BASE: ${WENKU8_BASE:-}
+      WENKU8_UA: ${WENKU8_UA:-}
+      WENKU8_TIMEOUT: ${WENKU8_TIMEOUT:-20000}
+      WENKU8_COOKIE: ${WENKU8_COOKIE:-}
+      WENKU8_USERNAME: ${WENKU8_USERNAME:-}
+      # 本站账号数据库与管理员；首次启动用下面的账号建管理员。
+      APP_DB_PATH: /data/db/app.sqlite
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # 32 字节随机密钥；不填会在 /data/db/app-secret 生成，备份时要一起备份。
+      APP_SECRET: ${APP_SECRET:-}
+      # 前面有 HTTPS 反代时设 1；本地 HTTP 调试保持 0。
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      # 需要限制 /stream 只访问指定域名时填写，逗号分隔。
+      # STREAM_ALLOW_HOSTS: "example.com,cdn.example.com"
+    volumes:
+      - fanqie-data:/data
+    restart: unless-stopped
+
+volumes:
+  fanqie-data:

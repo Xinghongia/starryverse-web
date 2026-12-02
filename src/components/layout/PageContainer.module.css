@@ -1,0 +1,11 @@
+.container {
+  width: min(calc(100% - var(--page-gutter) * 2), var(--page-max));
+  margin-inline: auto;
+  padding-block: var(--space-8) var(--space-16);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-block: var(--space-5) var(--space-12);
+  }
+}

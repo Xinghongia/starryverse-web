@@ -1,0 +1,173 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+}
+
+.ticket {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.ticket:hover {
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  transform: translate(-2px, -2px);
+}
+
+.ticket:active {
+  box-shadow: none;
+  transform: translate(0, 0) scale(0.98);
+}
+
+.active,
+.active:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  transform: translate(-2px, -2px);
+}
+
+.watched {
+  border-style: dashed;
+  border-color: var(--accent-ink);
+  background: var(--surface-2);
+  box-shadow: inset 4px 0 0 var(--sakura);
+}
+
+.watched:hover {
+  box-shadow:
+    inset 4px 0 0 var(--sakura),
+    3px 3px 0 var(--shadow-ink);
+}
+
+.watched .num {
+  color: var(--accent-ink);
+  border-right-color: var(--sakura);
+}
+
+.watchedBadge {
+  position: absolute;
+  top: -8px;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 5px;
+  border: 1.5px solid var(--line);
+  border-radius: 2px;
+  background: var(--sakura);
+  color: var(--ink);
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.5;
+  transform: rotate(-3deg);
+}
+
+.active .watchedBadge {
+  background: var(--surface);
+  color: var(--accent-ink);
+}
+
+/*
+ * 当前集同时也是“上次看到”时，完全沿用详情页的 watched 票根样式：
+ * 不再保留 active 的抬升、深色文字和白色贴纸，避免混成第三种样式。
+ */
+.active.watched {
+  border-style: dashed;
+  border-color: var(--accent-ink);
+  background: var(--surface-2);
+  color: var(--ink);
+  box-shadow: inset 4px 0 0 var(--sakura);
+  transform: none;
+}
+
+.active.watched:hover {
+  box-shadow:
+    inset 4px 0 0 var(--sakura),
+    3px 3px 0 var(--shadow-ink);
+  transform: translate(-2px, -2px);
+}
+
+.active.watched:active {
+  box-shadow: none;
+  transform: translate(0, 0) scale(0.98);
+}
+
+.active.watched .num {
+  color: var(--accent-ink);
+  border-right-color: var(--sakura);
+  opacity: 1;
+}
+
+.active.watched .watchedBadge {
+  background: var(--sakura);
+  color: var(--ink);
+}
+
+.num {
+  flex-shrink: 0;
+  min-width: 30px;
+  padding-right: 10px;
+  border-right: 1px dashed var(--line-soft);
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+  text-align: center;
+}
+
+.active .num {
+  border-right-color: currentColor;
+  opacity: 0.85;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vip {
+  align-self: flex-start;
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  font-family: var(--font-display);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+    gap: 8px;
+  }
+
+  .num {
+    min-width: 26px;
+    font-size: 17px;
+  }
+}

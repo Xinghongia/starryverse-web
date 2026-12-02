@@ -1,0 +1,467 @@
+.wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.skeletonHeader {
+  height: 132px;
+  border-radius: var(--radius-frame);
+}
+
+.skeletonCard {
+  height: 210px;
+  border-radius: var(--radius-frame);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.gate {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: 520px;
+  margin: 8vh auto 0;
+  padding: var(--space-8);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
+  text-align: center;
+}
+
+.gate h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 900;
+}
+
+.gate p {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+.gateActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.headerCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
+}
+
+.headInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.kicker {
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+}
+
+.headInfo h1 {
+  margin-top: 2px;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.headInfo p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.headInfo .bio {
+  max-width: 52ch;
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.uidValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: var(--text-2xs);
+  cursor: pointer;
+}
+
+.copyButton:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.profileForm {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.profileForm label {
+  display: grid;
+  gap: 6px;
+}
+
+.profileForm label > span {
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.profileForm input,
+.profileForm textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+.profileForm textarea {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.profileForm input:focus,
+.profileForm textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-3);
+}
+
+.badges span {
+  padding: 3px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.warning,
+.notice {
+  padding: 10px 14px;
+  border: 2px dashed var(--line);
+  border-radius: 6px;
+  font-size: var(--text-sm);
+}
+
+.warning {
+  background: color-mix(in srgb, var(--gold) 18%, var(--surface));
+}
+
+.notice {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+  min-width: 0;
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px dashed var(--line-soft);
+}
+
+.cardHead h2 {
+  font-size: var(--text-lg);
+  font-weight: 900;
+}
+
+.cardHead p {
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.infoList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.infoList > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.infoList > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.infoList dt {
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.infoList dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.stat {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3);
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.stat:hover {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--sakura) 14%, var(--bg-soft));
+}
+
+.cloudDetails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed var(--line-soft);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.cloudDetail {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 6px;
+  border-bottom: 1px dashed var(--line-soft);
+  font-size: var(--text-2xs);
+}
+
+.cloudDetail strong {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+}
+
+.cloudDetail span {
+  overflow: hidden;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stat strong {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.stat span {
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.bindRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.bindInfo {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.bindInfo strong {
+  font-size: var(--text-sm);
+}
+
+.bindInfo span {
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.passwordForm {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sessionList {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sessionRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.sessionRow:last-child {
+  border-bottom: 0;
+}
+
+.sessionInfo {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sessionInfo strong {
+  font-size: var(--text-xs);
+}
+
+.sessionInfo span {
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  overflow-wrap: anywhere;
+}
+
+.footHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .headerCard {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .headerActions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cloudDetails {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card,
+  .headerCard {
+    padding: var(--space-4);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+  }
+}

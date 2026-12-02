@@ -1,0 +1,155 @@
+.bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-tabbar);
+  display: none;
+  grid-template-columns: repeat(7, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: var(--border) solid var(--line);
+  background: var(--surface);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: var(--tabbar-height);
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 800;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.item > svg {
+  position: relative;
+  z-index: 1;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-base) var(--ease-spring);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.04em;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.item:active > svg {
+  transform: scale(0.82) rotate(-8deg);
+}
+
+.item:active .label {
+  transform: translateY(1px);
+}
+
+.active {
+  color: var(--accent-ink);
+}
+
+.active > svg {
+  color: var(--accent);
+  animation: tab-bounce 560ms var(--ease-spring);
+}
+
+.active .label {
+  color: var(--accent-ink);
+}
+
+/* 选中后的小星星 + 手绘樱花下划线，代替原来的方框。 */
+.active::before {
+  position: absolute;
+  top: 5px;
+  left: calc(50% + 9px);
+  color: var(--sakura);
+  content: '✦';
+  font-size: 9px;
+  line-height: 1;
+  animation: tab-twinkle 2.2s ease-in-out infinite;
+}
+
+.active::after {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 18px;
+  height: 3px;
+  margin-left: -9px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--sakura);
+  content: '';
+  transform: rotate(-4deg);
+}
+
+@keyframes tab-bounce {
+  0% {
+    transform: translateY(3px) scale(0.75) rotate(-10deg);
+  }
+  60% {
+    transform: translateY(-3px) scale(1.18) rotate(5deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes tab-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(25deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active > svg {
+    animation: none;
+  }
+
+  .active::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .bar {
+    display: grid;
+  }
+}
+
+@media (max-width: 360px) {
+  .item {
+    gap: 2px;
+    font-size: 9px;
+  }
+
+  .item > svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .active::before {
+    top: 4px;
+    left: calc(50% + 7px);
+    font-size: 8px;
+  }
+
+  .active::after {
+    bottom: 7px;
+    width: 15px;
+    margin-left: -7.5px;
+  }
+}

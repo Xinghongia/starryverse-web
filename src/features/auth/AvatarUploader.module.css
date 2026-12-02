@@ -1,0 +1,82 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.fileInput {
+  display: none;
+}
+
+.avatarButton {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.avatarButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 62%, transparent);
+  color: var(--surface);
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.avatarButton:hover .overlay,
+.avatarButton:focus-visible .overlay {
+  opacity: 1;
+}
+
+.actions {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.hint,
+.error {
+  font-size: var(--text-2xs);
+  line-height: 1.6;
+}
+
+.hint {
+  color: var(--ink-soft);
+}
+
+.error {
+  color: var(--danger, #b23b3b);
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    align-items: flex-start;
+  }
+
+  .actions {
+    width: 100%;
+  }
+}

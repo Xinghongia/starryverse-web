@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="漫天星放映小电视">
+  <rect width="512" height="512" rx="112" fill="#f6f0e4"/>
+  <rect x="10" y="10" width="492" height="492" rx="102" fill="none" stroke="#1c1914" stroke-width="20"/>
+
+  <g fill="#1c1914" opacity="0.08">
+    <circle cx="70" cy="430" r="7"/>
+    <circle cx="96" cy="452" r="5"/>
+    <circle cx="444" cy="76" r="6"/>
+    <circle cx="420" cy="54" r="4"/>
+    <circle cx="454" cy="102" r="3"/>
+  </g>
+
+  <path d="M220 142 L198 96" fill="none" stroke="#1c1914" stroke-width="14" stroke-linecap="round"/>
+  <path d="M292 142 L314 96" fill="none" stroke="#1c1914" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="198" cy="96" r="15" fill="#f2a6b7" stroke="#1c1914" stroke-width="9"/>
+  <circle cx="314" cy="96" r="15" fill="#a9740f" stroke="#1c1914" stroke-width="9"/>
+
+  <rect x="88" y="132" width="336" height="244" rx="56" fill="#e2452c" stroke="#1c1914" stroke-width="20"/>
+  <rect x="130" y="174" width="252" height="158" rx="30" fill="#f6f0e4" stroke="#1c1914" stroke-width="14"/>
+
+  <circle cx="216" cy="238" r="14" fill="#1c1914"/>
+  <circle cx="296" cy="238" r="14" fill="#1c1914"/>
+  <circle cx="221" cy="233" r="4" fill="#f6f0e4"/>
+  <circle cx="301" cy="233" r="4" fill="#f6f0e4"/>
+  <path d="M226 274 Q256 300 286 274" fill="none" stroke="#1c1914" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="188" cy="270" r="13" fill="#f2a6b7"/>
+  <circle cx="324" cy="270" r="13" fill="#f2a6b7"/>
+
+  <rect x="168" y="368" width="54" height="26" rx="13" fill="#1c1914"/>
+  <rect x="290" y="368" width="54" height="26" rx="13" fill="#1c1914"/>
+
+  <g transform="rotate(-8 404 396)">
+    <rect x="338" y="350" width="132" height="84" rx="16" fill="#f2a6b7" stroke="#1c1914" stroke-width="12"/>
+    <path d="M362 392h84" fill="none" stroke="#1c1914" stroke-width="8" stroke-dasharray="10 10" stroke-linecap="round"/>
+    <path d="M404 366 L412 382 L428 390 L412 398 L404 414 L396 398 L380 390 L396 382 Z" fill="#f6f0e4" stroke="#1c1914" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+
+  <path d="M116 108 L122 124 L138 130 L122 136 L116 152 L110 136 L94 130 L110 124 Z" fill="#a9740f" stroke="#1c1914" stroke-width="8" stroke-linejoin="round"/>
+</svg>

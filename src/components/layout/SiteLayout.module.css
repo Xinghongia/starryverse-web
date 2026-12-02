@@ -1,0 +1,23 @@
+.main {
+  flex: 1;
+}
+
+.mainWithAudio {
+  padding-bottom: 92px;
+}
+
+@media (max-width: 900px) {
+  .main {
+    padding-bottom: calc(
+      var(--mobile-nav-height, var(--tabbar-height)) +
+        env(safe-area-inset-bottom)
+    );
+  }
+
+  .mainWithAudio {
+    padding-bottom: calc(
+      var(--mobile-nav-height, var(--tabbar-height)) + 82px +
+        env(safe-area-inset-bottom)
+    );
+  }
+}
